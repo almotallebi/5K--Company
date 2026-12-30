@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tessera</title>
+<meta name="claude:search" content="Tessera is a turn-based 4X strategy game for phone or desktop, in the spirit of Polytopia and Civilization. Pick a tribe, flip face-down tiles to explore, claim villages, grow cities, research technology, build wonders, sign treaties and fight rival tribes. It looks like a painted wooden board game with meeple armies on a marigold table.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4b93a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+<canvas id="board" tabindex="0" aria-label="Game board. Arrow keys pan, plus and minus zoom, N selects the next unit, T opens research, E ends the turn."></canvas>
+
+<svg hidden>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.700-5-2-8-2v14c3 0 6 .3 8 2 2-1.700 5-2 8-2V4c-3 0-6 .3-8 2zm0 0v14"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 0h12l-3 4 3 4H6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6"/></symbol>
+  <symbol id="i-end" viewBox="0 0 24 24"><path d="m5 13 5 5L20 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header id="hud">
+  <div class="stat"><i class="coin"></i><b id="gold">0</b><span id="inc">+0</span></div>
+  <div class="stat"><span>Turn</span><b id="turn">1</b></div>
+  <div class="stat"><span>Score</span><b id="score">0</b></div>
+  <button id="b-menu" class="round" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+</header>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<footer id="dock">
+  <section id="sheet" hidden></section>
+  <p id="tip" hidden><span></span><button aria-label="Turn off tips"><svg><use href="#i-x"/></svg></button></p>
+  <nav>
+    <button id="b-tech"><svg><use href="#i-book"/></svg>Research</button>
+    <button id="b-tribes"><svg><use href="#i-flag"/></svg>Tribes</button>
+    <button id="b-next"><svg><use href="#i-next"/></svg>Next unit</button>
+    <button id="b-end" class="go"><svg><use href="#i-end"/></svg>End turn</button>
+  </nav>
+</footer>
+
+<main id="start">
+  <h1>Tessera</h1>
+  <form>
+    <button type="button" id="b-continue" class="go" hidden>Continue your game</button>
+    <fieldset id="f-tribe" class="tribes"><legend>Your tribe</legend></fieldset>
+    <p id="blurb"></p>
+    <fieldset id="f-mode" class="seg"><legend>Goal</legend></fieldset>
+    <details>
+      <summary>Map and rivals<span id="setup"></span></summary>
+      <fieldset id="f-rivals" class="seg"><legend>Rivals</legend></fieldset>
+      <fieldset id="f-diff" class="seg"><legend>Difficulty</legend></fieldset>
+      <fieldset id="f-size" class="seg"><legend>Map size</legend></fieldset>
+      <fieldset id="f-kind" class="seg"><legend>Land</legend></fieldset>
+    </details>
+    <button id="b-play" class="go">Start a new game</button>
+  </form>
+</main>
+
+<dialog id="dlg"><div id="dlg-body"></div></dialog>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
