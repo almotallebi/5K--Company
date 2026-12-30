@@ -1,0 +1,32 @@
+config_version=5
+
+[application]
+config/name="Sixfold"
+config/version="0.1.0"
+run/main_scene="res://ui/main.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://icon.svg"
+run/low_processor_mode=true
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.063, 0.157, 0.361, 1)
+config/quit_on_go_back=false
+
+[display]
+window/size/viewport_width=390
+window/size/viewport_height=390
+window/size/window_width_override=1266
+window/size/window_height_override=585
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+
+[input_devices]
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.063, 0.157, 0.361, 1)
+anti_aliasing/quality/msaa_2d=1

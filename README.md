@@ -1,5 +1,7 @@
 # Tessera
 
+> **The mobile game now lives in [`sixfold/`](sixfold/README.md)**, a Godot project with its own rules, tests and documents. Everything below is Tessera, the earlier browser game.
+
 A turn-based strategy game for phones that blends Polytopia-style tile tactics with Civilization-style research, wonders and treaties. Plain HTML, CSS and JavaScript: no build step, no dependencies.
 
 ## Run it

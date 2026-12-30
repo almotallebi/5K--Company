@@ -1,0 +1,83 @@
+{
+ "terrain": {
+  "ocean":    {"n":"Ocean","food":1,"prod":0,"gold":1,"sci":0,"cost":1,"def":0,"water":1},
+  "coast":    {"n":"Coast","food":1,"prod":0,"gold":2,"sci":0,"cost":1,"def":0,"water":1},
+  "lake":     {"n":"Lake","food":2,"prod":0,"gold":1,"sci":0,"cost":1,"def":0,"water":1},
+  "grass":    {"n":"Grassland","food":2,"prod":1,"gold":0,"sci":0,"cost":1,"def":0},
+  "fertile":  {"n":"Fertile plain","food":3,"prod":0,"gold":0,"sci":0,"cost":1,"def":0},
+  "desert":   {"n":"Desert","food":0,"prod":1,"gold":1,"sci":0,"cost":1,"def":0},
+  "forest":   {"n":"Forest","food":1,"prod":2,"gold":0,"sci":0,"cost":2,"def":25},
+  "mountain": {"n":"Mountain","food":0,"prod":2,"gold":0,"sci":1,"cost":3,"def":50}
+ },
+ "resources": {
+  "grain":  {"n":"Grain","food":2,"on":["fertile","grass"]},
+  "game":   {"n":"Wild game","food":1,"prod":1,"on":["forest"]},
+  "fish":   {"n":"Fish","food":2,"on":["coast","lake"]},
+  "horses": {"n":"Horses","prod":1,"on":["grass","desert"],"tech":"husbandry"},
+  "stone":  {"n":"Stone","prod":2,"on":["grass","desert","mountain"]},
+  "iron":   {"n":"Iron","prod":1,"on":["mountain","desert","forest"],"tech":"bronze"},
+  "gems":   {"n":"Gems","gold":3,"on":["mountain","desert","forest"]}
+ },
+ "works": {
+  "farm":   {"n":"Farm","tech":"agriculture","cost":20,"on":["grass","fertile"],"food":1},
+  "camp":   {"n":"Lumber camp","tech":"hunting","cost":20,"on":["forest"],"prod":1},
+  "mine":   {"n":"Mine","tech":"mining","cost":25,"on":["mountain","desert"],"prod":2},
+  "pasture":{"n":"Pasture","tech":"husbandry","cost":25,"on":["grass","desert"],"res":"horses","food":1,"prod":1},
+  "quay":   {"n":"Fishing quay","tech":"sailing","cost":25,"on":["coast","lake"],"food":1,"gold":1}
+ },
+ "buildings": {
+  "granary":  {"n":"Granary","tech":"agriculture","cost":30,"food":2,"d":"+2 food"},
+  "monument": {"n":"Monument","tech":"","cost":25,"cul":2,"d":"+2 culture, wider borders"},
+  "workshop": {"n":"Workshop","tech":"mining","cost":40,"prod":3,"d":"+3 production"},
+  "library":  {"n":"Library","tech":"writing","cost":45,"sci":3,"d":"+3 science"},
+  "barracks": {"n":"Barracks","tech":"bronze","cost":40,"d":"New units start dug in with 10% more attack"},
+  "harbour":  {"n":"Harbour","tech":"sailing","cost":45,"food":1,"gold":3,"coast":1,"d":"+1 food, +3 gold, builds boats"},
+  "market":   {"n":"Market","tech":"currency","cost":55,"gold":5,"d":"+5 gold"},
+  "walls":    {"n":"Walls","tech":"masonry","cost":50,"d":"City defends half again as well"},
+  "theatre":  {"n":"Theatre","tech":"drama","cost":60,"cul":4,"d":"+4 culture"},
+  "academy":  {"n":"Academy","tech":"philosophy","cost":70,"sci":4,"need":"library","d":"+4 science"}
+ },
+ "units": {
+  "settler":  {"n":"Settlers","cost":36,"atk":0,"def":0,"mv":2,"rg":0,"sight":2,"civil":1,"pop":1,"tech":"","d":"Founds a city. Costs one citizen."},
+  "scout":    {"n":"Scout","cost":15,"atk":5,"def":5,"mv":3,"rg":1,"sight":3,"type":"foot","tech":"","d":"Sees 3 tiles. Slips past enemies."},
+  "warrior":  {"n":"Warriors","cost":20,"atk":10,"def":10,"mv":2,"rg":1,"sight":2,"type":"foot","tech":"","up":"spearman","d":"Cheap and steady."},
+  "spearman": {"n":"Spearmen","cost":32,"atk":11,"def":14,"mv":2,"rg":1,"sight":2,"type":"spear","tech":"bronze","up":"swordsman","d":"50% stronger against mounted units."},
+  "archer":   {"n":"Archers","cost":30,"atk":14,"def":7,"mv":2,"rg":2,"sight":2,"type":"foot","tech":"hunting","d":"Strikes from 2 tiles away."},
+  "rider":    {"n":"Riders","cost":38,"atk":14,"def":9,"mv":4,"rg":1,"sight":2,"type":"mounted","tech":"husbandry","res":"horses","d":"Fast. Weak against spears."},
+  "swordsman":{"n":"Swordsmen","cost":48,"atk":19,"def":16,"mv":2,"rg":1,"sight":2,"type":"sword","tech":"iron","res":"iron","d":"25% stronger against foot soldiers."},
+  "catapult": {"n":"Catapult","cost":55,"atk":22,"def":5,"mv":2,"rg":2,"sight":2,"type":"siege","tech":"engineering","d":"50% stronger against cities, half as strong against units."},
+  "galley":   {"n":"Galley","cost":40,"atk":12,"def":11,"mv":4,"rg":1,"sight":2,"type":"boat","tech":"sailing","boat":1,"d":"Fights at sea and along the coast."}
+ },
+ "techs": {
+  "agriculture":{"n":"Agriculture","era":0,"cost":30,"req":[],"d":"Farms and granaries.","x":0,"y":0},
+  "mining":     {"n":"Mining","era":0,"cost":30,"req":[],"d":"Mines and workshops.","x":0,"y":1},
+  "hunting":    {"n":"Hunting","era":0,"cost":30,"req":[],"d":"Archers and lumber camps.","x":0,"y":2},
+  "writing":    {"n":"Writing","era":0,"cost":65,"req":["agriculture"],"d":"Libraries, the base of all later science.","x":1,"y":0},
+  "bronze":     {"n":"Bronze","era":0,"cost":65,"req":["mining"],"d":"Spearmen and barracks. Shows iron.","x":1,"y":1},
+  "husbandry":  {"n":"Husbandry","era":0,"cost":65,"req":["hunting"],"d":"Riders and pastures. Shows horses.","x":1,"y":2},
+  "sailing":    {"n":"Sailing","era":0,"cost":65,"req":["hunting"],"d":"Harbours, galleys and quays. Land units can cross coast.","x":1,"y":3},
+  "philosophy": {"n":"Philosophy","era":1,"cost":240,"req":["writing"],"d":"Academies, and 20% more science.","x":2,"y":0},
+  "masonry":    {"n":"Masonry","era":1,"cost":200,"req":["bronze"],"d":"City walls.","x":2,"y":1},
+  "iron":       {"n":"Iron Working","era":1,"cost":280,"req":["bronze"],"d":"Swordsmen, if you hold iron.","x":2,"y":2},
+  "currency":   {"n":"Currency","era":1,"cost":240,"req":["sailing"],"d":"Markets.","x":2,"y":3},
+  "drama":      {"n":"Drama","era":1,"cost":420,"req":["philosophy"],"d":"Theatres.","x":3,"y":0},
+  "engineering":{"n":"Engineering","era":1,"cost":460,"req":["masonry"],"d":"Catapults. Rivers no longer stop your units.","x":3,"y":1},
+  "navigation": {"n":"Navigation","era":1,"cost":420,"req":["currency"],"d":"Cross open ocean.","x":3,"y":3}
+ },
+ "civs": {
+  "ashari":{"n":"Ashari","color":"c93426","mind":"defender","terraces":1,"start":["agriculture"],"pop":2,"cities":["Senet","Oru","Amara","Teshet","Kemis","Halun","Ibra","Seshen"]},
+  "drask": {"n":"Drask","color":"a85a12","mind":"expansionist","cheap":"mounted","start":["hunting"],"pop":2,"cities":["Varrok","Tamur","Oskhan","Bayrat","Kezil","Dhorn","Ulgat","Sarak"]},
+  "veyra": {"n":"Veyra","color":"6d3fa0","mind":"trader","land":{"coast":{"food":1,"gold":1}},"start":["hunting"],"pop":2,"cities":["Calloway","Meriss","Port Ansel","Tidewell","Lorne","Saltmere","Quayle","Vire"]},
+  "korrum":{"n":"Korrum","color":"3b4a63","mind":"innovator","land":{"mountain":{"prod":1}},"start":["mining"],"pop":2,"cities":["Dunholt","Karrag","Underfell","Brask","Orrin","Stanhold","Vell","Grimmet"]},
+  "illun": {"n":"Illun","color":"0f7f8c","mind":"opportunist","land":{"desert":{"sci":1}},"start":["mining"],"pop":2,"cities":["Sahel Tor","Nuri","Astrah","Zimeen","Qasir","Lumen","Adara","Farsight"]}
+ },
+ "minds": {
+  "defender":    {"war":0.6,"settle":1.0,"army":1.0,"sci":1.0,"gold":1.0,"cul":1.3,"guard":2},
+  "expansionist":{"war":1.7,"settle":1.35,"army":1.5,"sci":0.8,"gold":0.9,"cul":0.8,"guard":1},
+  "trader":      {"war":0.5,"settle":1.1,"army":0.9,"sci":1.0,"gold":1.7,"cul":1.0,"guard":1},
+  "innovator":   {"war":0.5,"settle":0.9,"army":0.9,"sci":1.7,"gold":1.0,"cul":1.0,"guard":1},
+  "opportunist": {"war":1.2,"settle":1.1,"army":1.2,"sci":1.0,"gold":1.1,"cul":0.9,"guard":1}
+ },
+ "sizes": {"small":[22,14],"medium":[30,19],"large":[40,25]},
+ "lengths": {"quick":60,"standard":120}
+}
